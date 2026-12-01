@@ -184,6 +184,17 @@ table {
 .fx-armed:not(.fx-ready) [data-logo-goo] {
   animation: force-reveal 0s 8s forwards;
 }
+.fx-armed:not(.fx-ready) [data-works-cue] {
+  animation: force-reveal 0s 8s forwards;
+}
+.fx-armed:not(.fx-ready) .works-overlay-left,
+.fx-armed:not(.fx-ready) .works-overlay-right {
+  animation: force-reveal 0s 8s forwards;
+}
+.fx-armed:not(.fx-ready) [data-works-item="wrap"],
+.fx-armed:not(.fx-ready) .works-bento-item {
+  animation: force-reveal 0s 8s forwards;
+}
 
 .unset-all {
   all: unset;

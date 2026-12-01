@@ -179,7 +179,8 @@ function ensureContentVisible(): void {
       '[data-contact-dial]', '[data-scrub-reveal]', '[data-parallax]',
       '[data-featured]', '[m-data-featured="list"]',
       '.icon-wrap', '.split-line', '.split-char', '.split-word',
-      '[data-morph-final]', '[data-cut="item"]'
+      '[data-morph-final]', '[data-cut="item"]',
+      '[data-works-cue]', '.works-overlay-left', '.works-overlay-right'
     ];
     hiddenSelectors.forEach(sel => {
       try {
@@ -195,6 +196,16 @@ function ensureContentVisible(): void {
         /* ignore */
       }
     });
+    // Also ensure the works-overlay clip-path is opened
+    try {
+      const overlay = document.querySelector<HTMLElement>(".works-overlay");
+      if (overlay) {
+        overlay.style.clipPath = "none";
+        overlay.style.setProperty("--hole-progress", "1");
+      }
+    } catch {
+      /* ignore */
+    }
     // Revert any SplitText instances
     qa<HTMLElement>('[data-reveal="text"]').forEach(el => {
       try {
@@ -357,6 +368,8 @@ export default function SiteFx() {
           }
         }
         lenisResize();
+        // Safety: ensure all content visible on low-power path
+        setTimeout(() => ensureContentVisible(), 1000);
         return;
       }
     } catch {
@@ -421,6 +434,14 @@ export default function SiteFx() {
     if (!root || prefersReduced()) {
       lenisStart();
       ensureContentVisible();
+      // Also force a ScrollTrigger refresh on reduced motion
+      setTimeout(() => {
+        try {
+          ScrollTrigger.refresh();
+        } catch {
+          /* ignore */
+        }
+      }, 100);
       return;
     }
     // Mobile fast-path: blur on the whole <main> forces a full-page GPU
@@ -553,6 +574,8 @@ const safety = window.setTimeout(() => {
       readyRef.current = true;
       initPage();
       playIntroSafe();
+      // Safety: ensure content visible if anything stalls
+      setTimeout(() => ensureContentVisible(), 3000);
       // Warm the full home-hero chunk while idle (desktop only — phones
       // never load it). Back-navigations to home then swap instantly
       // instead of flashing the static hero mid-intro.
@@ -617,6 +640,14 @@ const safety = window.setTimeout(() => {
           }, 100);
           // Safety net for hero swap only if intro fails
           setTimeout(() => ensureContentVisible(), 3000);
+          // Additional ScrollTrigger refresh after a bit more time
+          setTimeout(() => {
+            try {
+              ScrollTrigger.refresh();
+            } catch {
+              /* ignore */
+            }
+          }, 1000);
         });
       });
     };
@@ -668,6 +699,14 @@ const safety = window.setTimeout(() => {
     else lenisStart();
     // Safety net for route change only if animations fail
     setTimeout(() => ensureContentVisible(), 3000);
+    // Additional safety: force refresh ScrollTriggers after everything settles
+    setTimeout(() => {
+      try {
+        ScrollTrigger.refresh();
+      } catch {
+        /* ignore */
+      }
+    }, 500);
   }, [pathname, teardownPage, initPage, enter, disarmNavWatchdog]);
 
   // Intercept same-origin navigations for the leave animation.
