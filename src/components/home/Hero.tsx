@@ -310,37 +310,40 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Main Hero Headings */}
+          {/* Main Hero Headings - appear only after Suraj Ganesh */}
+          {/* Main Hero Headings - appear after Suraj Ganesh intro */}
           <div
             id="w-node-_5ab48863-5061-473e-95d0-d0f92d1f9d5f-ef9a5cf3"
             className="heading-group-wrap mt-8"
           >
-            <h1 data-reveal="text" className="h1">
+            <h1 data-reveal="text" data-intro-step="4" className="h1">
               {profile.heroHeadings.line1}
             </h1>
-            <h1 data-reveal="text" className="h1">
+            <h1 data-reveal="text" data-intro-step="4" className="h1">
               {profile.heroHeadings.line2}
             </h1>
-            <h1 data-reveal="text" className="h1">
+            <h1 data-reveal="text" data-intro-step="4" className="h1">
               {profile.heroHeadings.line3}
             </h1>
           </div>
 
+          {/* Lower hero texts - appear after Suraj Ganesh (step 4) */}
           <div
             id="w-node-ce00d9c2-292e-44fb-6f7b-d9a01f73fd22-ef9a5cf3"
             className="heading-group-wrap mt-8 events-auto"
           >
-            <h1 data-reveal="text" className="h1">
+            <h1 data-reveal="text" data-intro-step="4" className="h1">
               {profile.heroHeadings.line4}
             </h1>
-            <h1 data-reveal="text" className="h1">
+            <h1 data-reveal="text" data-intro-step="4" className="h1">
               {profile.heroHeadings.line5.split(" ")[0]}
             </h1>
-            <h1 data-reveal="text" className="h1">
+            <h1 data-reveal="text" data-intro-step="4" className="h1">
               {profile.heroHeadings.line5.split(" ")[1] || "dev."}
             </h1>
             <h1
               data-reveal="text"
+              data-intro-step="4"
               className="h1 left-offset-120 mb-104"
             >
               {profile.heroHeadings.line5.split(" ")[2] || ""}

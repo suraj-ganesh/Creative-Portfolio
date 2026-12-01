@@ -44,9 +44,9 @@ export default function HeroLite() {
           </div>
 
           <div className="heading-group-wrap mt-8">
-            <h1 className="h1">{profile.heroHeadings.line1}</h1>
-            <h1 className="h1">{profile.heroHeadings.line2}</h1>
-            <h1 className="h1">{profile.heroHeadings.line3}</h1>
+            <h1 data-reveal="text" className="h1">{profile.heroHeadings.line1}</h1>
+            <h1 data-reveal="text" className="h1">{profile.heroHeadings.line2}</h1>
+            <h1 data-reveal="text" className="h1">{profile.heroHeadings.line3}</h1>
           </div>
 
           {/* Body lockup (reference): one continuous hairline beside the
@@ -58,35 +58,35 @@ export default function HeroLite() {
             <div className="hero-lite__bodyline" aria-hidden="true" />
             <div className="hero-lite__bodytext">
               <div className="hero-lite__subtext">
-                <h1 className="h1">{profile.heroHeadings.line4}</h1>
-                <h1 className="h1">
+                <h1 data-reveal="text" className="h1">{profile.heroHeadings.line4}</h1>
+                <h1 data-reveal="text" className="h1">
                   {profile.heroHeadings.line5.split(" ")[0]}
                 </h1>
-                <h1 className="h1">
+                <h1 data-reveal="text" className="h1">
                   {profile.heroHeadings.line5.split(" ")[1] || "dev."}
                 </h1>
-                <h1 className="h1 hero-lite__sublast">
+                <h1 data-reveal="text" className="h1 hero-lite__sublast">
                   {profile.heroHeadings.line5.split(" ")[2] || ""}
                 </h1>
               </div>
-              <div className="p1 hero-lite__bio">{profile.heroBio}</div>
+              <div data-reveal="text" className="p1 hero-lite__bio">{profile.heroBio}</div>
             </div>
           </div>
 
           {/* Motto lockup (reference): "every" left, "cut" right of the
               line's path, then centered "tells a / story". */}
           <div className="hero-lite__motto events-auto">
-            <h1 className="h1 hero-lite__motto-every">
+            <h1 data-reveal="text" className="h1 hero-lite__motto-every">
               {profile.heroMotto.line1}
             </h1>
             <span aria-hidden="true" />
-            <h1 className="h1 hero-lite__motto-cut">
+            <h1 data-reveal="text" className="h1 hero-lite__motto-cut">
               {profile.heroMotto.line2}
             </h1>
-            <h1 className="h1 hero-lite__motto-center">
+            <h1 data-reveal="text" className="h1 hero-lite__motto-center">
               {profile.heroMotto.line3}
             </h1>
-            <h1 className="h1 hero-lite__motto-center">
+            <h1 data-reveal="text" className="h1 hero-lite__motto-center">
               {profile.heroMotto.line4}
             </h1>
           </div>

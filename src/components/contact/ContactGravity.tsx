@@ -88,7 +88,7 @@ export default function ContactGravity() {
       </div>
 
       <h1
-        data-reveal="text"
+        data-contact-reveal="center"
         data-reveal-delay="0.5"
         className="cg-name is-cut"
         aria-label={`${profile.firstName} ${profile.lastName}`}

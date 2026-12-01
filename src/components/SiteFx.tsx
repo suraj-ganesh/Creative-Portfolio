@@ -169,6 +169,47 @@ function playIntroSafe(): void {
   }
 }
 
+/** Ensure all content is visible - safety net for stuck hidden elements */
+function ensureContentVisible(): void {
+  try {
+    const hiddenSelectors = [
+      '[data-reveal]', '[data-intro-step]', '[data-logo-goo]',
+      '[data-preloader]', '[data-sticky-name]', '[data-contact-reveal]',
+      '[data-prevent-flicker]', '[data-works-item]', '[data-award]',
+      '[data-contact-dial]', '[data-scrub-reveal]', '[data-parallax]',
+      '[data-featured]', '[m-data-featured="list"]',
+      '.icon-wrap', '.split-line', '.split-char', '.split-word',
+      '[data-morph-final]', '[data-cut="item"]'
+    ];
+    hiddenSelectors.forEach(sel => {
+      try {
+        qa<HTMLElement>(sel).forEach(el => {
+          gsap.set(el, {
+            visibility: "visible",
+            autoAlpha: 1,
+            opacity: 1,
+            clearProps: "transform,clipPath,webkitClipPath,filter,width,height,visibility,opacity"
+          });
+        });
+      } catch {
+        /* ignore */
+      }
+    });
+    // Revert any SplitText instances
+    qa<HTMLElement>('[data-reveal="text"]').forEach(el => {
+      try {
+        const host = el as any;
+        if (host._split) {
+          host._split.revert();
+          delete host._split;
+        }
+      } catch { /* ignore */ }
+    });
+  } catch {
+    /* ignore */
+  }
+}
+
 /** Run an fx init safely: a throwing module logs and yields a no-op cleanup
  * instead of breaking the whole init chain. */
 function safe(name: string, init: () => () => void): () => void {
@@ -379,6 +420,7 @@ export default function SiteFx() {
     const root = pageRoot();
     if (!root || prefersReduced()) {
       lenisStart();
+      ensureContentVisible();
       return;
     }
     // Mobile fast-path: blur on the whole <main> forces a full-page GPU
@@ -409,6 +451,7 @@ export default function SiteFx() {
         } catch {
           /* ignore */
         }
+        ensureContentVisible();
         finish();
       }, 2500);
       gsap.fromTo(
@@ -423,6 +466,7 @@ export default function SiteFx() {
           onComplete: () => {
             window.clearTimeout(safety);
             try { ScrollTrigger.refresh(); } catch { /* ignore */ }
+            ensureContentVisible();
             finish();
           },
         },
@@ -437,25 +481,26 @@ export default function SiteFx() {
       done = true;
       lenisStart();
     };
-    const safety = window.setTimeout(() => {
-      if (!root.isConnected) {
+const safety = window.setTimeout(() => {
+        if (!root.isConnected) {
+          finish();
+          return;
+        }
+        try {
+          gsap.killTweensOf(root);
+          gsap.set(root, { clearProps: "filter,opacity,visibility" });
+        } catch {
+          /* ignore */
+        }
+        try {
+          ScrollTrigger.refresh();
+        } catch {
+          /* ignore */
+        }
+        ensureContentVisible();
         finish();
-        return;
-      }
-      try {
-        gsap.killTweensOf(root);
-        gsap.set(root, { clearProps: "filter,opacity,visibility" });
-      } catch {
-        /* ignore */
-      }
-      try {
-        ScrollTrigger.refresh();
-      } catch {
-        /* ignore */
-      }
-      finish();
-    }, 2500);
-    gsap.fromTo(
+      }, 2500);
+      gsap.fromTo(
       root,
       { filter: "blur(12px)", autoAlpha: 0 },
       {
@@ -472,6 +517,7 @@ export default function SiteFx() {
           } catch {
             /* ignore */
           }
+          ensureContentVisible();
           finish();
         },
       },
@@ -532,29 +578,47 @@ export default function SiteFx() {
     void runPreloader().then(finishBoot, (err) => {
       console.error("[fx] preloader failed:", err);
       finishBoot();
+      // Safety net: ensure content visible even if preloader fails
+      requestAnimationFrame(() => ensureContentVisible());
     });
     // The home hero mounts static first and swaps in the full animated
     // hero once its chunk loads — rewire page FX onto the swapped DOM.
     // If boot hasn't finished, the swap is irrelevant (boot inits later).
     const onHeroSwapped = () => {
       if (!readyRef.current) return;
-      try {
-        teardownPage();
-      } catch {
-        /* ignore */
-      }
-      scrollTopImmediate();
-      try {
-        initPage();
-      } catch {
-        /* ignore */
-      }
-      try {
-        lenisStart();
-      } catch {
-        /* ignore */
-      }
-      playIntroSafe();
+      // Wait for the full Hero DOM to fully mount before rewiring
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (!readyRef.current) return;
+          try {
+            teardownPage();
+          } catch {
+            /* ignore */
+          }
+          scrollTopImmediate();
+          try {
+            initPage();
+          } catch {
+            /* ignore */
+          }
+          try {
+            lenisStart();
+          } catch {
+            /* ignore */
+          }
+          playIntroSafe();
+          // Ensure ScrollTriggers are properly calculated for new DOM
+          setTimeout(() => {
+            try {
+              ScrollTrigger.refresh();
+            } catch {
+              /* ignore */
+            }
+          }, 100);
+          // Safety net for hero swap only if intro fails
+          setTimeout(() => ensureContentVisible(), 3000);
+        });
+      });
     };
     window.addEventListener("hero:swapped", onHeroSwapped);
     return () => {
@@ -602,6 +666,8 @@ export default function SiteFx() {
     playIntroSafe();
     if (wasTransition) enter();
     else lenisStart();
+    // Safety net for route change only if animations fail
+    setTimeout(() => ensureContentVisible(), 3000);
   }, [pathname, teardownPage, initPage, enter, disarmNavWatchdog]);
 
   // Intercept same-origin navigations for the leave animation.

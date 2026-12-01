@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Nav from "@/components/Nav";
 import ThemeLever from "@/components/ThemeLever";
+import WorkFilter from "@/components/WorkFilter";
 import GridWrap from "@/components/GridWrap";
 import StickyName from "@/components/StickyName";
 import CustomScrollbar from "@/components/CustomScrollbar";
@@ -53,7 +54,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="w-mod-js" suppressHydrationWarning>
+    <html 
+      lang="en" 
+      className="w-mod-js" 
+      suppressHydrationWarning
+    >
       <head>
         <link rel="preconnect" href="https://res.cloudinary.com" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
@@ -61,55 +66,46 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              (function () {
-                try {
-                  window.__fxBootAt = performance.now();
-                } catch (e) {}
-                try {
-                  var fast =
-                    window.matchMedia("(max-width: 991px)").matches ||
-                    window.matchMedia("(pointer: coarse)").matches;
-                  window.__fxFastLoader = fast;
-                  if (fast) {
-                    window.__fxFastLoaderReleased = true;
-                    try {
-                      performance.mark("fx-fast-released");
-                    } catch (e) {}
-                    var started = performance.now();
-                    var tick = function () {
-                      var value = document.querySelector(".initial-loader__value");
-                      if (!value) return;
-                      var p = Math.min((performance.now() - started) / 700, 1);
-                      value.textContent = Math.round(1 + 99 * p) + "%";
-                      if (p < 1) window.setTimeout(tick, 100);
-                    };
-                    tick();
-                  }
-                } catch (e) {}
-                try {
-                  document.documentElement.classList.add("fx-armed");
-                } catch (e) {}
-                try {
-                  var v = sessionStorage.getItem("theme-mode") || "base";
-                  var c = { base: "theme-mode-base", 1: "theme-mode-1", 2: "theme-mode-2", 3: "theme-mode-3", 4: "theme-mode-4" }[v] || "theme-mode-base";
-                  document.documentElement.classList.add(c);
-                } catch (e) {}
-              })();
+              try {
+                window.__fxBootAt = performance.now();
+              } catch (e) {}
+              try {
+                var fast = window.matchMedia("(max-width: 991px)").matches || 
+                          window.matchMedia("(pointer: coarse)").matches;
+                window.__fxFastLoader = fast;
+                if (fast) {
+                  window.__fxFastLoaderReleased = true;
+                  try {
+                    performance.mark("fx-fast-released");
+                  } catch (e) {}
+                  var started = performance.now();
+                  var tick = function () {
+                    var value = document.querySelector(".initial-loader__value");
+                    if (!value) return;
+                    var p = Math.min((performance.now() - started) / 700, 1);
+                    value.textContent = Math.round(1 + 99 * p) + "%";
+                    if (p < 1) window.setTimeout(tick, 100);
+                  };
+                  tick();
+                }
+              } catch (e) {}
+              try {
+                document.documentElement.classList.add("fx-armed");
+              } catch (e) {}
+              try {
+                var v = sessionStorage.getItem("theme-mode") || "base";
+                var c = { base: "theme-mode-base", 1: "theme-mode-1", 2: "theme-mode-2", 3: "theme-mode-3", 4: "theme-mode-4" }[v] || "theme-mode-base";
+                document.documentElement.classList.add(c);
+              } catch (e) {}
             `,
           }}
         />
-        {/* Without JS the loading cover can never lift — never show it. */}
         <noscript>
           <style>{`.initial-loader{display:none !important}`}</style>
         </noscript>
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              /* Fail-open kill-switch: if boot JS crashes or a chunk never
-                 arrives, the React loader cannot dismiss its own cover. This
-                 dependency-free timer adds .fx-dead so the cover is hidden and
-                 staged content is revealed (see globals.css). Healthy loads
-                 signal .fx-ready from SiteFx and never trip it. */
               (function () {
                 var CEILING_MS = 6000;
                 var ERROR_GRACE_MS = 1200;
@@ -118,19 +114,10 @@ export default function RootLayout({
                 function forceReveal() {
                   if (done) return;
                   done = true;
-                  try {
-                    clearTimeout(timer);
-                  } catch (e) {}
-                  /* Never removeChild the loader node: React still owns it. */
-                  try {
-                    document.documentElement.classList.add("fx-dead");
-                  } catch (e) {}
-                  try {
-                    document.body.classList.remove("is-initial-loading");
-                  } catch (e) {}
-                  try {
-                    window.dispatchEvent(new CustomEvent("lenis:settled"));
-                  } catch (e) {}
+                  try { clearTimeout(timer); } catch (e) {}
+                  try { document.documentElement.classList.add("fx-dead"); } catch (e) {}
+                  try { document.body.classList.remove("is-initial-loading"); } catch (e) {}
+                  try { window.dispatchEvent(new CustomEvent("lenis:settled")); } catch (e) {}
                 }
                 function maybeReveal() {
                   try {
@@ -151,8 +138,6 @@ export default function RootLayout({
         />
       </head>
       <body className="body">
-        {/* Shared goo filter for the blob-to-text heading morph.
-            The blur deviation is driven from lib/fx/reveal.ts. */}
         <svg aria-hidden="true" width="0" height="0" style={{ position: "absolute" }}>
           <defs>
             <filter id="text-goo" x="-30%" y="-30%" width="160%" height="160%">
@@ -174,16 +159,17 @@ export default function RootLayout({
           </defs>
         </svg>
         <ThemeProvider>
-        <div className="transition-wrapper">
-          <GridWrap />
-          <Nav />
-          <ThemeLever />
-          <CvButton />
-          {children}
-          <StickyName />
-          <CustomScrollbar />
-          <InitialLoader />
-        </div>
+          <div className="transition-wrapper">
+            <GridWrap />
+            <Nav />
+            <ThemeLever />
+            <WorkFilter />
+            <CvButton />
+            {children}
+            <StickyName />
+            <CustomScrollbar />
+            <InitialLoader />
+          </div>
         </ThemeProvider>
 
         <SiteFxGate />

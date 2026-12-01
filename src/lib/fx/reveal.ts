@@ -1145,12 +1145,20 @@ function wireWorksIntroMask(scope: ParentNode, local: ScrollTrigger[]): void {
     if (p <= 0.001) {
       overlay.style.clipPath = "none";
       overlay.style.setProperty("--hole-progress", "0");
+      // Ensure 24/26 are visible at their grid positions at start
+      if (leftText) gsap.set(leftText, { x: 0, autoAlpha: 1, visibility: "visible" });
+      if (rightText) gsap.set(rightText, { x: 0, autoAlpha: 1, visibility: "visible" });
     } else {
       paint(hx + (fullW() - hx) * p, hy + (fullH() - hy) * p);
       overlay.style.setProperty("--hole-progress", String(p));
     }
-    if (leftText) gsap.set(leftText, { x: `${-50 * p}vw` });
-    if (rightText) gsap.set(rightText, { x: `${50 * p}vw` });
+    // Animate 24/26 outward from grid positions
+    if (leftText && rightText) {
+      // Move outward symmetrically - equal distance from center
+      const move = Math.min(p * 8, 8); // max 8vw outward
+      gsap.set(leftText, { x: `-${move}vw`, autoAlpha: 1 });
+      gsap.set(rightText, { x: `${move}vw`, autoAlpha: 1 });
+    }
   };
   const outPhase = (p: number): void => {
     paint(fullW() + (hx - fullW()) * p, fullH() + (hy - fullH()) * p);
@@ -1185,6 +1193,14 @@ function wireWorksIntroMask(scope: ParentNode, local: ScrollTrigger[]): void {
   local.push(trackSTReturn(outST));
   // Paint initial state explicitly so top-of-page always matches first load.
   inPhase(inST.progress || 0);
+  // Force refresh after paint to ensure ScrollTrigger positions are correct
+  requestAnimationFrame(() => {
+    try {
+      ScrollTrigger.refresh();
+    } catch {
+      /* ignore */
+    }
+  });
 }
 
 function trackSTReturn(st: ScrollTrigger): ScrollTrigger {

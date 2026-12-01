@@ -145,8 +145,44 @@ table {
 .fx-armed [data-sticky-name="text"],
 .fx-armed [data-preloader],
 .fx-armed [data-prevent-flicker],
-.fx-armed [data-sticky-name] {
+.fx-armed [data-sticky-name],
+.fx-armed [data-logo-goo] {
   visibility: hidden;
+}
+
+/* Nav elements should stay visible once fx is ready */
+.fx-ready .nav,
+.fx-ready .mc-lever,
+.fx-ready [data-nav="grid"],
+.fx-ready [data-nav="button"],
+.fx-ready [data-nav="link-group"],
+.fx-ready .icon-wrap.is-logo,
+.fx-ready [data-logo-goo] {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Safety net: force reveal after 8s if JS fails to animate (hero bottom content) */
+@keyframes force-reveal {
+  to { visibility: visible; opacity: 1; }
+}
+.fx-armed:not(.fx-ready) [data-reveal="text"] {
+  animation: force-reveal 0s 8s forwards;
+}
+.fx-armed:not(.fx-ready) [data-reveal="div"] {
+  animation: force-reveal 0s 8s forwards;
+}
+.fx-armed:not(.fx-ready) [data-reveal="clip-down"],
+.fx-armed:not(.fx-ready) [data-reveal="clip-left"],
+.fx-armed:not(.fx-ready) [data-reveal="clip-right"],
+.fx-armed:not(.fx-ready) [data-reveal="clip-top"] {
+  animation: force-reveal 0s 8s forwards;
+}
+.fx-armed:not(.fx-ready) [data-contact-reveal] {
+  animation: force-reveal 0s 8s forwards;
+}
+.fx-armed:not(.fx-ready) [data-logo-goo] {
+  animation: force-reveal 0s 8s forwards;
 }
 
 .unset-all {
@@ -1296,6 +1332,56 @@ body.is-initial-loading .count {
   }
 }
 
+/* PDF-based CV document: single fixed page, non-scrollable */
+.cv-doc--pdf {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 210 / 297; /* A4 ratio */
+  max-height: calc(100vh - 120px); /* Leave room for toolbar */
+  overflow: hidden;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2rem 6rem rgba(0, 0, 0, 0.5);
+}
+
+.cv-doc--pdf iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 10px;
+  background: #fff;
+  pointer-events: none; /* Non-interactive, non-scrollable */
+}
+
+.cv-pdf-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  z-index: 10;
+  border-radius: 10px;
+}
+
+@media (max-width: 640px) {
+  .cv-doc--pdf {
+    max-height: calc(100vh - 100px);
+    border-radius: 8px;
+  }
+  .cv-doc--pdf iframe {
+    border-radius: 8px;
+  }
+  .cv-pdf-loading {
+    border-radius: 8px;
+  }
+}
+
+/* Ensure iframe fills the fixed container */
+.cv-doc--pdf > iframe {
+  display: block;
+}
+
 /** -------------------------------------------------
  * ORBIT STAGING — no first-load video pile flash
  * ------------------------------------------------- */
@@ -1316,6 +1402,18 @@ body.is-initial-loading .count {
   opacity: 0;
   visibility: hidden;
   animation: orbit-stage-in 0s 4s forwards;
+}
+
+/* Also hide the orbit tiles + fluid canvas during SSR/hydration to prevent
+ * the brief video flash behind the hero. The Hero component manages its
+ * own staged visibility via data-preloader/hero-intro. */
+.fx-armed .reveal-block-wrap [data-fluid-reveal],
+.fx-armed .reveal-block-wrap [data-orbit-tiles-init] {
+  visibility: hidden;
+}
+.fx-ready .reveal-block-wrap [data-fluid-reveal],
+.fx-ready .reveal-block-wrap [data-orbit-tiles-init] {
+  visibility: visible;
 }
 
 /** -------------------------------------------------
@@ -1656,6 +1754,15 @@ body {
    * pill ≈ 17px tall: 13 + 20 − 17 = 16). */
   .mc-lever {
     top: calc(var(--_special-units---global--padding) + 3.4rem + 20px);
+  }
+  /* Work filter on mobile: clear the CV button and use a pixel top so the
+   * spacing holds at the small-size end of the rem scale. Tapping expands
+   * it (hover does not exist on touch). */
+  .work-filter {
+    top: calc(
+      var(--_special-units---global--padding, 1rem) + 3.4rem +
+        max(4rem, 47px) + 36px + 48px + 16px
+    ) !important;
   }
 }
 

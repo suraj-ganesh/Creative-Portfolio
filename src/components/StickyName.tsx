@@ -1,7 +1,7 @@
 export default function StickyName() {
   return (
     <section className="sticky-name">
-      <div data-preloader="count" className="count">0%</div>
+      <div data-preloader="count" className="count" style={{ display: 'none' }}>0%</div>
       <div className="sticky-name-inner">
         <div data-sticky-name="" className="name-part-wrap is-left">
           <div className="h1">suraj</div>

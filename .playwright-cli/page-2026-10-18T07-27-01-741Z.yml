@@ -1,0 +1,521 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - navigation
+    - switch "Toggle dark theme" [ref=e3] [cursor=pointer]
+    - main [ref=e48]:
+      - generic [ref=e49]:
+        - generic [ref=e50]:
+          - generic [ref=e51]:
+            - generic [ref=e52]:
+              - generic [ref=e53]: "24"
+              - generic [ref=e55]: "26"
+            - generic [aria-hidden]:
+              - generic: Scroll down to view
+          - generic [ref=e57]:
+            - heading "Work" [level=1] [ref=e60]
+            - list [ref=e63]:
+              - listitem [ref=e64]:
+                - link "Hangman Vlog — play video" [ref=e65] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Hangman Vlog" [ref=e68]
+                - generic [ref=e69]: Hangman Vlog
+              - listitem [ref=e71]:
+                - link "Office Series — play video" [ref=e72] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Office Series" [ref=e75]
+                - generic [ref=e76]: Office Series
+              - listitem [ref=e78]:
+                - link "Alwin Tutorial — play video" [ref=e79] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Alwin Tutorial" [ref=e82]
+                - generic [ref=e83]: Alwin Tutorial
+              - listitem [ref=e85]:
+                - link "Classmate Notebook sees it all — play video" [ref=e86] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Classmate Notebook sees it all" [ref=e89]
+                - generic [ref=e90]: Classmate Notebook sees it all
+              - listitem [ref=e92]:
+                - link "Design pattern with API Workshop — play video" [ref=e93] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Design pattern with API Workshop" [ref=e96]
+                - generic [ref=e97]: Design pattern with API Workshop
+              - listitem [ref=e99]:
+                - link "Classmate Scribble with Me — play video" [ref=e100] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Classmate Scribble with Me" [ref=e103]
+                - generic [ref=e104]: Classmate Scribble with Me
+              - listitem [ref=e106]:
+                - link "Gyan Singh Rajbanshi Testimonial — play video" [ref=e107] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Gyan Singh Rajbanshi Testimonial" [ref=e110]
+                - generic [ref=e111]: Gyan Singh Rajbanshi Testimonial
+              - listitem [ref=e113]:
+                - link "Rishika Adhikari Testimonial — play video" [ref=e114] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Rishika Adhikari Testimonial" [ref=e117]
+                - generic [ref=e118]: Rishika Adhikari Testimonial
+              - listitem [ref=e120]:
+                - link "Gomendra Hackathon — play video" [ref=e121] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Gomendra Hackathon" [ref=e124]
+                - generic [ref=e125]: Gomendra Hackathon
+              - listitem [ref=e127]:
+                - link "Product Design Workshop — play video" [ref=e128] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Product Design Workshop" [ref=e131]
+                - generic [ref=e132]: Product Design Workshop
+              - listitem [ref=e134]:
+                - link "Digital Marketing Workshop — play video" [ref=e135] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Digital Marketing Workshop" [ref=e138]
+                - generic [ref=e139]: Digital Marketing Workshop
+              - listitem [ref=e141]:
+                - link "Tech Team Intro — play video" [ref=e142] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Tech Team Intro" [ref=e145]
+                - generic [ref=e146]: Tech Team Intro
+              - listitem [ref=e148]:
+                - link "Draw With Me (part1) — play video" [ref=e149] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Draw With Me (part1)" [ref=e152]
+                - generic [ref=e153]: Draw With Me (part1)
+              - listitem [ref=e155]:
+                - link "Draw With Me (part2) — play video" [ref=e156] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Draw With Me (part2)" [ref=e159]
+                - generic [ref=e160]: Draw With Me (part2)
+              - listitem [ref=e162]:
+                - link "UIUX Explaination — play video" [ref=e163] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "UIUX Explaination" [ref=e166]
+                - generic [ref=e167]: UIUX Explaination
+              - listitem [ref=e169]:
+                - link "Paperflies Ad — play video" [ref=e170] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Paperflies Ad" [ref=e173]
+                - generic [ref=e174]: Paperflies Ad
+              - listitem [ref=e176]:
+                - link "Asiking co-workers to write something — play video" [ref=e177] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Asiking co-workers to write something" [ref=e180]
+                - generic [ref=e181]: Asiking co-workers to write something
+              - listitem [ref=e183]:
+                - link "Hike vlog — play video" [ref=e184] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Hike vlog" [ref=e187]
+                - generic [ref=e188]: Hike vlog
+              - listitem [ref=e190]:
+                - link "Salina Bhattrai Testimonial — play video" [ref=e191] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Salina Bhattrai Testimonial" [ref=e194]
+                - generic [ref=e195]: Salina Bhattrai Testimonial
+              - listitem [ref=e197]:
+                - link "Aastha Proleap advertisement — play video" [ref=e198] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Aastha Proleap advertisement" [ref=e201]
+                - generic [ref=e202]: Aastha Proleap advertisement
+              - listitem [ref=e204]:
+                - link "Genz Protest Martyrs — play video" [ref=e205] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Genz Protest Martyrs" [ref=e208]
+                - generic [ref=e209]: Genz Protest Martyrs
+              - listitem [ref=e211]:
+                - link "Creative Coding Workshop — play video" [ref=e212] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Creative Coding Workshop" [ref=e215]
+                - generic [ref=e216]: Creative Coding Workshop
+              - listitem [ref=e218]:
+                - link "Aastha Paperflies Promo — play video" [ref=e219] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Aastha Paperflies Promo" [ref=e222]
+                - generic [ref=e223]: Aastha Paperflies Promo
+              - listitem [ref=e225]:
+                - link "Classmate Ad — play video" [ref=e226] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Classmate Ad" [ref=e229]
+                - generic [ref=e230]: Classmate Ad
+              - listitem [ref=e232]:
+                - link "Paperflies Notebook Showcase 5 — play video" [ref=e233] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Paperflies Notebook Showcase 5" [ref=e236]
+                - generic [ref=e237]: Paperflies Notebook Showcase 5
+              - listitem [ref=e239]:
+                - link "The Design Vs The Designer Trend 2 — play video" [ref=e240] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "The Design Vs The Designer Trend 2" [ref=e243]
+                - generic [ref=e244]: The Design Vs The Designer Trend 2
+              - listitem [ref=e246]:
+                - link "Classmate Notebook Showcase 3 — play video" [ref=e247] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Classmate Notebook Showcase 3" [ref=e250]
+                - generic [ref=e251]: Classmate Notebook Showcase 3
+              - listitem [ref=e253]:
+                - link "Aastha VideoEditing Ad — play video" [ref=e254] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Aastha VideoEditing Ad" [ref=e257]
+                - generic [ref=e258]: Aastha VideoEditing Ad
+              - listitem [ref=e260]:
+                - link "Classmate Notebook Showcase 5 — play video" [ref=e261] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Classmate Notebook Showcase 5" [ref=e264]
+                - generic [ref=e265]: Classmate Notebook Showcase 5
+              - listitem [ref=e267]:
+                - link "Classmate Swiping thumb Trend — play video" [ref=e268] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Classmate Swiping thumb Trend" [ref=e271]
+                - generic [ref=e272]: Classmate Swiping thumb Trend
+              - listitem [ref=e274]:
+                - link "GSL Promo 3 — play video" [ref=e275] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "GSL Promo 3" [ref=e278]
+                - generic [ref=e279]: GSL Promo 3
+              - listitem [ref=e281]:
+                - link "Paperflies funny Trend — play video" [ref=e282] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Paperflies funny Trend" [ref=e285]
+                - generic [ref=e286]: Paperflies funny Trend
+              - listitem [ref=e288]:
+                - link "Classmate Notebook Showcase 6 — play video" [ref=e289] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Classmate Notebook Showcase 6" [ref=e292]
+                - generic [ref=e293]: Classmate Notebook Showcase 6
+              - listitem [ref=e295]:
+                - link "Pattern Design Workshop — play video" [ref=e296] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Pattern Design Workshop" [ref=e299]
+                - generic [ref=e300]: Pattern Design Workshop
+              - listitem [ref=e302]:
+                - link "Classmate Notebooks — play video" [ref=e303] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Classmate Notebooks" [ref=e306]
+                - generic [ref=e307]: Classmate Notebooks
+              - listitem [ref=e309]:
+                - link "Sadikshya Day 4 — play video" [ref=e310] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Sadikshya Day 4" [ref=e313]
+                - generic [ref=e314]: Sadikshya Day 4
+              - listitem [ref=e316]:
+                - link "Paperflies Notebook Showcase 2 — play video" [ref=e317] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Paperflies Notebook Showcase 2" [ref=e320]
+                - generic [ref=e321]: Paperflies Notebook Showcase 2
+              - listitem [ref=e323]:
+                - link "GSL Promo — play video" [ref=e324] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "GSL Promo" [ref=e327]
+                - generic [ref=e328]: GSL Promo
+              - listitem [ref=e330]:
+                - link "Paperflies Notebook Showcase 4 — play video" [ref=e331] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Paperflies Notebook Showcase 4" [ref=e334]
+                - generic [ref=e335]: Paperflies Notebook Showcase 4
+              - listitem [ref=e337]:
+                - link "Classmate Sketch Book 2 — play video" [ref=e338] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Classmate Sketch Book 2" [ref=e341]
+                - generic [ref=e342]: Classmate Sketch Book 2
+              - listitem [ref=e344]:
+                - link "Product Design Workshop Announcement — play video" [ref=e345] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Product Design Workshop Announcement" [ref=e348]
+                - generic [ref=e349]: Product Design Workshop Announcement
+              - listitem [ref=e351]:
+                - link "Futsal Vlog — play video" [ref=e352] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Futsal Vlog" [ref=e355]
+                - generic [ref=e356]: Futsal Vlog
+              - listitem [ref=e358]:
+                - link "3D Concepts Overview — play video" [ref=e359] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "3D Concepts Overview" [ref=e362]
+                - generic [ref=e363]: 3D Concepts Overview
+              - listitem [ref=e365]:
+                - link "Classmate Notebook Showcase — play video" [ref=e366] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Classmate Notebook Showcase" [ref=e369]
+                - generic [ref=e370]: Classmate Notebook Showcase
+              - listitem [ref=e372]:
+                - link "The Smiths Trend — play video" [ref=e373] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "The Smiths Trend" [ref=e376]
+                - generic [ref=e377]: The Smiths Trend
+              - listitem [ref=e379]:
+                - link "GSL Promo 5 — play video" [ref=e380] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "GSL Promo 5" [ref=e383]
+                - generic [ref=e384]: GSL Promo 5
+              - listitem [ref=e386]:
+                - link "Anup UIUX explaination — play video" [ref=e387] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Anup UIUX explaination" [ref=e390]
+                - generic [ref=e391]: Anup UIUX explaination
+              - listitem [ref=e393]:
+                - link "Classmate Color Wheel Trend — play video" [ref=e394] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Classmate Color Wheel Trend" [ref=e397]
+                - generic [ref=e398]: Classmate Color Wheel Trend
+              - listitem [ref=e400]:
+                - link "Classmate Notebook Showcase 2 — play video" [ref=e401] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Classmate Notebook Showcase 2" [ref=e404]
+                - generic [ref=e405]: Classmate Notebook Showcase 2
+              - listitem [ref=e407]:
+                - link "API Workshop announcement — play video" [ref=e408] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "API Workshop announcement" [ref=e411]
+                - generic [ref=e412]: API Workshop announcement
+              - listitem [ref=e414]:
+                - link "Classmate Sketch Book — play video" [ref=e415] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Classmate Sketch Book" [ref=e418]
+                - generic [ref=e419]: Classmate Sketch Book
+              - listitem [ref=e421]:
+                - link "Cypherpunk Interview — play video" [ref=e422] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Cypherpunk Interview" [ref=e425]
+                - generic [ref=e426]: Cypherpunk Interview
+              - listitem [ref=e428]:
+                - link "Work Trend — play video" [ref=e429] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Work Trend" [ref=e432]
+                - generic [ref=e433]: Work Trend
+              - listitem [ref=e435]:
+                - link "GSL Promo 4 — play video" [ref=e436] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "GSL Promo 4" [ref=e439]
+                - generic [ref=e440]: GSL Promo 4
+              - listitem [ref=e442]:
+                - link "Cypherpunk Workshop Recap — play video" [ref=e443] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Cypherpunk Workshop Recap" [ref=e446]
+                - generic [ref=e447]: Cypherpunk Workshop Recap
+              - listitem [ref=e449]:
+                - link "Paperflies Notebook Showcase 1 — play video" [ref=e450] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Paperflies Notebook Showcase 1" [ref=e453]
+                - generic [ref=e454]: Paperflies Notebook Showcase 1
+              - listitem [ref=e456]:
+                - link "Product Design Explaination — play video" [ref=e457] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Product Design Explaination" [ref=e460]
+                - generic [ref=e461]: Product Design Explaination
+              - listitem [ref=e463]:
+                - link "Swonu Paperflies Promo — play video" [ref=e464] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Swonu Paperflies Promo" [ref=e467]
+                - generic [ref=e468]: Swonu Paperflies Promo
+              - listitem [ref=e470]:
+                - link "Ashmi Herbals — play video" [ref=e471] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Ashmi Herbals" [ref=e474]
+                - generic [ref=e475]: Ashmi Herbals
+              - listitem [ref=e477]:
+                - link "Classmate Ghode Jatra Promo — play video" [ref=e478] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Classmate Ghode Jatra Promo" [ref=e481]
+                - generic [ref=e482]: Classmate Ghode Jatra Promo
+              - listitem [ref=e484]:
+                - link "Swonu Classmate Promo — play video" [ref=e485] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Swonu Classmate Promo" [ref=e488]
+                - generic [ref=e489]: Swonu Classmate Promo
+              - listitem [ref=e491]:
+                - link "Aastha Paperflies Promo 2 — play video" [ref=e492] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Aastha Paperflies Promo 2" [ref=e495]
+                - generic [ref=e496]: Aastha Paperflies Promo 2
+              - listitem [ref=e498]:
+                - link "Classmate Notebook Showcase 4 — play video" [ref=e499] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Classmate Notebook Showcase 4" [ref=e502]
+                - generic [ref=e503]: Classmate Notebook Showcase 4
+              - listitem [ref=e505]:
+                - link "GSL Promo 2 — play video" [ref=e506] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "GSL Promo 2" [ref=e509]
+                - generic [ref=e510]: GSL Promo 2
+              - listitem [ref=e512]:
+                - link "GSL Promo 6 — play video" [ref=e513] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "GSL Promo 6" [ref=e516]
+                - generic [ref=e517]: GSL Promo 6
+              - listitem [ref=e519]:
+                - link "Paperflies Notebook Showcase 3 — play video" [ref=e520] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Paperflies Notebook Showcase 3" [ref=e523]
+                - generic [ref=e524]: Paperflies Notebook Showcase 3
+              - listitem [ref=e526]:
+                - link "Paperflies Notebook Showcase 6 — play video" [ref=e527] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Paperflies Notebook Showcase 6" [ref=e530]
+                - generic [ref=e531]: Paperflies Notebook Showcase 6
+              - listitem [ref=e533]:
+                - link "Paperflies Notebook Showcase 7 — play video" [ref=e534] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Paperflies Notebook Showcase 7" [ref=e537]
+                - generic [ref=e538]: Paperflies Notebook Showcase 7
+              - listitem [ref=e540]:
+                - link "Sadikshya Day 2 — play video" [ref=e541] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Sadikshya Day 2" [ref=e544]
+                - generic [ref=e545]: Sadikshya Day 2
+              - listitem [ref=e547]:
+                - link "The Designer and the Design Trend — play video" [ref=e548] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "The Designer and the Design Trend" [ref=e551]
+                - generic [ref=e552]: The Designer and the Design Trend
+              - listitem [ref=e554]:
+                - link "Digital Marketing Workshop Announcement — play video" [ref=e555] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Digital Marketing Workshop Announcement" [ref=e558]
+                - generic [ref=e559]: Digital Marketing Workshop Announcement
+              - listitem [ref=e561]:
+                - link "GSL Promo 7 — play video" [ref=e562] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "GSL Promo 7" [ref=e565]
+                - generic [ref=e566]: GSL Promo 7
+              - listitem [ref=e568]:
+                - link "Proleap Course Registration — play video" [ref=e569] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Proleap Course Registration" [ref=e572]
+                - generic [ref=e573]: Proleap Course Registration
+              - listitem [ref=e575]:
+                - link "Hike with Boys Vlog — play video" [ref=e576] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Hike with Boys Vlog" [ref=e579]
+                - generic [ref=e580]: Hike with Boys Vlog
+              - listitem [ref=e582]:
+                - link "Paperflies Spinnig Trend — play video" [ref=e583] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Paperflies Spinnig Trend" [ref=e586]
+                - generic [ref=e587]: Paperflies Spinnig Trend
+              - listitem [ref=e589]:
+                - link "Ayush Shah Workshop — play video" [ref=e590] [cursor=pointer]:
+                  - /url: "#work"
+                  - text: ▶
+                - img "Ayush Shah Workshop" [ref=e593]
+                - generic [ref=e594]: Ayush Shah Workshop
+            - generic [ref=e596]: Cut with patience, graded with obsession, and mixed until it feels inevitable.
+        - generic [ref=e598]:
+          - generic [ref=e600]:
+            - generic [ref=e601]:
+              - heading "Every" [level=1] [ref=e602]
+              - heading "story" [level=1] [ref=e603]
+            - generic [ref=e604]:
+              - heading "starts as" [level=1] [ref=e605]
+              - heading "raw footage" [level=1] [ref=e606]
+            - generic [ref=e607]:
+              - heading "waiting" [level=1] [ref=e608]
+              - heading "for" [level=1] [ref=e609]
+            - generic [ref=e610]:
+              - heading "the" [level=1] [ref=e611]
+              - heading "final cut." [level=1] [ref=e612]
+            - list [ref=e615]:
+              - listitem [ref=e616] [cursor=pointer]:
+                - link "LinkedIn" [ref=e617]:
+                  - /url: https://www.linkedin.com/in/suraj-ganesh-8313532aa/
+              - listitem [ref=e621] [cursor=pointer]:
+                - link "Behance" [ref=e622]:
+                  - /url: https://www.behance.net/surajganesh1
+              - listitem [ref=e626] [cursor=pointer]:
+                - link "Instagram" [ref=e627]:
+                  - /url: https://www.instagram.com/_suraj.ganesh_/
+              - listitem [ref=e631] [cursor=pointer]:
+                - link "GitHub" [ref=e632]:
+                  - /url: https://github.com/suraj-ganesh
+              - listitem [ref=e636] [cursor=pointer]:
+                - link "X" [ref=e637]:
+                  - /url: https://x.com/Parzavel568
+              - listitem [ref=e641] [cursor=pointer]:
+                - link "Facebook" [ref=e642]:
+                  - /url: https://www.facebook.com/suraj.ganesh.50
+            - generic [ref=e646]:
+              - generic [ref=e647]: Available forvideo projects
+              - generic [ref=e648]:
+                - generic [ref=e649]: "Write directly to:"
+                - link "surajganesh404@gmail.com" [ref=e651] [cursor=pointer]:
+                  - /url: https://outlook.live.com/owa/?path=/mail/action/compose&to=surajganesh404@gmail.com&subject=%5BProject%20Inquiry%5D%20Hello
+                - generic [ref=e654]: +977 9745867068 · surajganesh.com.np
+          - generic [ref=e656]:
+            - generic [ref=e657]: ganesh
+            - generic [ref=e659]:
+              - generic [ref=e660]: ‘26 © All Right Reserved
+              - generic [ref=e661]: Jhapa, Nepal
+    - generic [aria-hidden]:
+      - generic: 1%
+  - button "Open Next.js Dev Tools" [ref=e668] [cursor=pointer]

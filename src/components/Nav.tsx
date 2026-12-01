@@ -1,9 +1,9 @@
 export default function Nav() {
   return (
-    <nav className="nav">
+    <nav className="nav" style={{ visibility: "visible", opacity: 1 }}>
       <div className="nav-inner">
-        <div data-prevent-flicker="" data-nav="grid" className="nav-grid"></div>
-        <div data-haptic="medium" data-nav="button" data-prevent-flicker="" className="nav-button">
+        <div data-prevent-flicker="" data-nav="grid" className="nav-grid" style={{ visibility: "visible", opacity: 1 }}></div>
+        <div data-haptic="medium" data-nav="button" data-prevent-flicker="" className="nav-button" style={{ visibility: "visible", opacity: 1 }}>
           <div className="link-inner">
             <div data-link="label" data-nav="label" className="p1">Menu</div>
             <div data-link="shadow" data-nav="label" className="p1 is-2">Menu</div>

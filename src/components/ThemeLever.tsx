@@ -68,12 +68,10 @@ export default function ThemeLever() {
       aria-checked={isDark}
       aria-label="Toggle dark theme"
       data-haptic="medium"
-      data-reveal="div"
-      data-intro-step="7"
-      data-reveal-delay="2.3"
       onClick={toggle}
       className="mc-lever"
       data-dark={isDark ? "on" : "off"}
+      style={{ visibility: "visible", opacity: 1 }}
     >
       <svg
         viewBox="0 0 48 56"

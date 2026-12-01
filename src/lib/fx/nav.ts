@@ -53,6 +53,15 @@ export function initNav(): Cleanup {
     cleanups.push(() => window.removeEventListener(type, fn, options));
   };
 
+  // Reveal nav elements that are hidden by .fx-armed [data-prevent-flicker]
+  try {
+    qa<HTMLElement>('[data-nav="grid"], [data-nav="button"]').forEach((el) => {
+      gsap.set(el, { visibility: "visible", autoAlpha: 1, opacity: 1 });
+    });
+  } catch {
+    /* ignore */
+  }
+
   updateNavIndicators();
   on("popstate", () => {
     closeMenu();

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useState, useEffect } from "react";
 import Image from "next/image";
 import { projects, projectAspect, type Project } from "@/data/projects";
 import { coverSize } from "@/lib/media";
@@ -20,14 +20,29 @@ function getPosterServices(): string[] {
 
 export default function WorkGrid() {
   const [active, setActive] = useState<Project | null>(null);
+  const [filter, setFilter] = useState<"all" | "video" | "poster">("all");
   const closeLightbox = useCallback(() => setActive(null), []);
 
-  const openViewer = (e: React.MouseEvent, project: Project) => {
-    e.preventDefault();
-    setActive(project);
-  };
+  // Listen for filter changes from WorkFilter component
+  useEffect(() => {
+    const handleFilterChange = (e: CustomEvent<string>) => {
+      setFilter(e.detail);
+    };
+    window.addEventListener("work-filter-change", handleFilterChange as EventListener);
+    return () => window.removeEventListener("work-filter-change", handleFilterChange as EventListener);
+  }, []);
 
-  const renderTile = (project: Project, index: number) => {
+const openViewer = (e: React.MouseEvent, project: Project) => {
+  e.preventDefault();
+  setActive(project);
+};
+
+const filteredProjects = projects.filter((p) => {
+  if (filter === "all") return true;
+  return getMediaType(p) === filter;
+});
+
+const renderTile = (project: Project, index: number) => {
     const landscape = projectAspect(project) === "16:9";
     const isPoster = getMediaType(project) === "poster";
     const aspectRatio = isPoster ? POSTER_ASPECT : (landscape ? "16 / 9" : "9 / 16");
@@ -103,8 +118,9 @@ export default function WorkGrid() {
             data-works-intro="left-text"
             id="w-node-_2a6f1581-6773-0695-794b-998a67dcf734-3f92bac2"
             className="works-overlay-left"
+            style={{ gridColumn: "1", visibility: "visible", opacity: 1 }}
           >
-            <div data-reveal="text" className="h1">
+            <div className="h1">
               24
             </div>
           </div>
@@ -112,18 +128,21 @@ export default function WorkGrid() {
             data-works-intro="right-text"
             id="w-node-_34b20363-0eda-8a41-aac3-028c52b704bd-3f92bac2"
             className="works-overlay-right"
+            style={{ gridColumn: "8", visibility: "visible", opacity: 1 }}
           >
-            <div data-reveal="text" className="h1">
+            <div className="h1">
               26
             </div>
           </div>
         </div>
         <div data-works-cue="" className="works-scroll-cue">
-          <div data-reveal="text" className="p1">
+          <div className="p1" style={{ visibility: "visible", opacity: 1 }}>
             Scroll down to view
           </div>
         </div>
       </div>
+
+      
 
       <div className="works-inner">
         <div className="works-heading">
@@ -148,7 +167,7 @@ export default function WorkGrid() {
               role="list"
               className="works-list w-dyn-items"
             >
-              {projects.map((project, index) => renderTile(project, index))}
+              {filteredProjects.map((project, index) => renderTile(project, index))}
             </div>
           </div>
         </div>
